@@ -22,22 +22,22 @@ psvs::Profile::Profile()
 
 	psvsGetClockFrequency(&clock);
 
-	sce_paf_memcpy(this->ver, PSVS_VERSION_VER, sizeof(this->ver));
+	sce_paf_memcpy(m_ver, PSVS_VERSION_VER, sizeof(m_ver));
 
-	this->clock[PSVS_OC_DEVICE_CPU] = clock.cpu;
-	this->clock[PSVS_OC_DEVICE_GPU_ES4] = clock.gpu;
-	this->clock[PSVS_OC_DEVICE_BUS] = clock.bus;
-	this->clock[PSVS_OC_DEVICE_GPU_XBAR] = clock.xbar;
-	this->lock = PSVS_LOCK_DEVICE_NONE;
+	m_clock[PSVS_OC_DEVICE_CPU] = clock.cpu;
+	m_clock[PSVS_OC_DEVICE_GPU_ES4] = clock.gpu;
+	m_clock[PSVS_OC_DEVICE_BUS] = clock.bus;
+	m_clock[PSVS_OC_DEVICE_GPU_XBAR] = clock.xbar;
+	m_lock = PSVS_LOCK_DEVICE_NONE;
 
 	if (psvsClockFrequencyIsLockedProc(pid, PSVS_LOCK_DEVICE_CPU))
-		this->lock |= PSVS_LOCK_DEVICE_CPU;
+		m_lock |= PSVS_LOCK_DEVICE_CPU;
 	if (psvsClockFrequencyIsLockedProc(pid, PSVS_LOCK_DEVICE_GPU_ES4))
-		this->lock |= PSVS_LOCK_DEVICE_GPU_ES4;
+		m_lock |= PSVS_LOCK_DEVICE_GPU_ES4;
 	if (psvsClockFrequencyIsLockedProc(pid, PSVS_LOCK_DEVICE_BUS))
-		this->lock |= PSVS_LOCK_DEVICE_BUS;
+		m_lock |= PSVS_LOCK_DEVICE_BUS;
 	if (psvsClockFrequencyIsLockedProc(pid, PSVS_LOCK_DEVICE_GPU_XBAR))
-		this->lock |= PSVS_LOCK_DEVICE_GPU_XBAR;
+		m_lock |= PSVS_LOCK_DEVICE_GPU_XBAR;
 }
 
 psvs::Profile::Profile(const char *path)
@@ -68,7 +68,7 @@ psvs::Profile *psvs::Profile::Load()
 
 	if (LocalFile::Exists(path.c_str()) && LocalFile::GetFileSize(path.c_str()) == sizeof(psvs::Profile)) {
 		prof = new Profile(path.c_str());
-		if (!sce_paf_strncmp(prof->ver, PSVS_VERSION_VER, sizeof(prof->ver)))
+		if (!sce_paf_strncmp(prof->m_ver, PSVS_VERSION_VER, sizeof(prof->m_ver)))
 			return prof;
 	}
 

@@ -104,7 +104,7 @@ namespace psvs
 			else {
 				break;
 			}
-			thread::RMutex::main_thread_mutex.Lock();
+			thread::RMutex::MainThreadMutex()->Lock();
 			currHud = Hud::GetCurrentHud();
 			if (currHud != NULL) {
 				delete currHud;
@@ -134,8 +134,8 @@ namespace psvs
 				currHud->SetPosition((Hud::Position)s_hudPos);
 				break;
 			}
-			obj->hud->SetString(wstr);
-			thread::RMutex::main_thread_mutex.Unlock();
+			obj->m_hud->SetString(wstr);
+			thread::RMutex::MainThreadMutex()->Unlock();
 			break;
 		case psvs_button_impose_hud_up:
 			if (s_hudMode != HudMode_Dev) {
@@ -144,7 +144,7 @@ namespace psvs
 			else {
 				break;
 			}
-			thread::RMutex::main_thread_mutex.Lock();
+			thread::RMutex::MainThreadMutex()->Lock();
 			currHud = Hud::GetCurrentHud();
 			if (currHud != NULL) {
 				delete currHud;
@@ -174,8 +174,8 @@ namespace psvs
 				currHud->SetPosition((Hud::Position)s_hudPos);
 				break;
 			}
-			obj->hud->SetString(wstr);
-			thread::RMutex::main_thread_mutex.Unlock();
+			obj->m_hud->SetString(wstr);
+			thread::RMutex::MainThreadMutex()->Unlock();
 			break;
 		case psvs_button_impose_hud_pos_down:
 			currHud = Hud::GetCurrentHud();
@@ -185,7 +185,7 @@ namespace psvs
 			else {
 				break;
 			}
-			thread::RMutex::main_thread_mutex.Lock();
+			thread::RMutex::MainThreadMutex()->Lock();
 			switch (s_hudPos) {
 			case Hud::Position_UpLeft:
 				wstr = g_corePlugin->GetString("psvs_msg_hud_pos_ul");
@@ -200,10 +200,10 @@ namespace psvs
 				wstr = g_corePlugin->GetString("psvs_msg_hud_pos_dr");
 				break;
 			}
-			obj->hudpos->SetString(wstr);
+			obj->m_hudpos->SetString(wstr);
 			if (currHud != NULL)
 				currHud->SetPosition((Hud::Position)s_hudPos);
-			thread::RMutex::main_thread_mutex.Unlock();
+			thread::RMutex::MainThreadMutex()->Unlock();
 			break;
 		case psvs_button_impose_hud_pos_up:
 			currHud = Hud::GetCurrentHud();
@@ -213,7 +213,7 @@ namespace psvs
 			else {
 				break;
 			}
-			thread::RMutex::main_thread_mutex.Lock();
+			thread::RMutex::MainThreadMutex()->Lock();
 			switch (s_hudPos) {
 			case Hud::Position_UpLeft:
 				wstr = g_corePlugin->GetString("psvs_msg_hud_pos_ul");
@@ -228,10 +228,10 @@ namespace psvs
 				wstr = g_corePlugin->GetString("psvs_msg_hud_pos_dr");
 				break;
 			}
-			obj->hudpos->SetString(wstr);
+			obj->m_hudpos->SetString(wstr);
 			if (currHud != NULL)
 				currHud->SetPosition((Hud::Position)s_hudPos);
-			thread::RMutex::main_thread_mutex.Unlock();
+			thread::RMutex::MainThreadMutex()->Unlock();
 			break;
 		case psvs_button_impose_cas_down:
 			if (s_cas >= 0) {
@@ -240,7 +240,7 @@ namespace psvs
 			else {
 				break;
 			}
-			thread::RMutex::main_thread_mutex.Lock();
+			thread::RMutex::MainThreadMutex()->Lock();
 			if (s_cas < 0) {
 				wstr = g_corePlugin->GetString("psvs_msg_auto");
 			}
@@ -248,9 +248,9 @@ namespace psvs
 				sce_paf_swprintf(casVal, 2, L"%d", s_cas / 0x1000);
 				wstr = casVal;
 			}
-			obj->cas->SetString(wstr);
+			obj->m_cas->SetString(wstr);
 			Hud::SetCasShift(s_cas);
-			thread::RMutex::main_thread_mutex.Unlock();
+			thread::RMutex::MainThreadMutex()->Unlock();
 			break;
 		case psvs_button_impose_cas_up:
 			if (s_cas != 0x7000) {
@@ -259,12 +259,12 @@ namespace psvs
 			else {
 				break;
 			}
-			thread::RMutex::main_thread_mutex.Lock();
+			thread::RMutex::MainThreadMutex()->Lock();
 			sce_paf_swprintf(casVal, 2, L"%d", s_cas / 0x1000);
 			wstr = casVal;
-			obj->cas->SetString(wstr);
+			obj->m_cas->SetString(wstr);
 			Hud::SetCasShift(s_cas);
-			thread::RMutex::main_thread_mutex.Unlock();
+			thread::RMutex::MainThreadMutex()->Unlock();
 			break;
 		}
 
@@ -341,7 +341,7 @@ namespace psvs
 		uint32_t tickNow = sceKernelGetProcessTimeLow();
 		Impose *obj = (Impose *)arg;
 
-		if (tickNow - obj->oldTick > PSVS_IMPOSE_UPDATE_WINDOW_USEC) {
+		if (tickNow - obj->m_oldTick > PSVS_IMPOSE_UPDATE_WINDOW_USEC) {
 			if (!g_imposeRoot->FindChild(0x0EE0C8AF)) {
 				delete obj;
 				return;
@@ -350,16 +350,16 @@ namespace psvs
 			//Update clock
 			psvsGetClockFrequency(&clock);
 
-			if (obj->oldClock.cpu != clock.cpu) {
+			if (obj->m_oldClock.cpu != clock.cpu) {
 				sce_paf_swprintf(wbuf, 16, L"%d MHz", clock.cpu);
 				wtext = wbuf;
-				obj->cpu->SetString(wtext);
+				obj->m_cpu->SetString(wtext);
 			}
 
-			if (obj->oldClock.gpu != clock.gpu) {
+			if (obj->m_oldClock.gpu != clock.gpu) {
 				sce_paf_swprintf(wbuf, 16, L"%d MHz", clock.gpu);
 				wtext = wbuf;
-				obj->gpu->SetString(wtext);
+				obj->m_gpu->SetString(wtext);
 			}
 
 			/*
@@ -370,14 +370,14 @@ namespace psvs
 			}
 			*/
 
-			if (obj->oldClock.xbar != clock.xbar) {
+			if (obj->m_oldClock.xbar != clock.xbar) {
 				sce_paf_swprintf(wbuf, 16, L"%d MHz", clock.xbar);
 				wtext = wbuf;
-				obj->xbar->SetString(wtext);
+				obj->m_xbar->SetString(wtext);
 			}
 
-			obj->oldTick = tickNow;
-			obj->oldClock = clock;
+			obj->m_oldTick = tickNow;
+			obj->m_oldClock = clock;
 		}
 	}
 
@@ -403,32 +403,31 @@ namespace psvs
 		Plugin::TemplateOpenParam tmpParam;
 		ScePID pid = psvs::tracker::GetCurrentPID();
 
-		this->oldTick = 0;
-		this->plugin = plugin;
-		this->root = root;
-		this->imposePlugin = Plugin::Find("impose_plugin");
-		sce_paf_memset(&this->oldClock, 0, sizeof(PSVSClockFrequency));
+		m_oldTick = 0;
+		m_root = root;
+		m_imposePlugin = Plugin::Find("impose_plugin");
+		sce_paf_memset(&m_oldClock, 0, sizeof(PSVSClockFrequency));
 
-		ui::Widget *sep0 = this->imposePlugin->CreateWidget(this->root, "plane", 0x7ac075f7, 0x26c7781e);
+		ui::Widget *sep0 = m_imposePlugin->CreateWidget(m_root, "plane", 0x7ac075f7, 0x26c7781e);
 		sz.set_x(835.0f);
 		sz.set_y(20.0f);
 		sep0->SetSize(sz);
 
-		this->plugin->TemplateOpen(this->root, psvs_template_impose, tmpParam);
+		g_corePlugin->TemplateOpen(m_root, psvs_template_impose, tmpParam);
 
-		ui::Widget *sep1 = this->imposePlugin->CreateWidget(this->root, "plane", 0x7ac075f7, 0x26c7781e);
+		ui::Widget *sep1 = m_imposePlugin->CreateWidget(m_root, "plane", 0x7ac075f7, 0x26c7781e);
 		sz.set_x(835.0f);
 		sz.set_y(20.0f);
 		sep1->SetSize(sz);
 
-		this->plugin->TemplateOpen(this->root, psvs_template_impose_2, tmpParam);
-		this->cpu = (ui::Text *)this->root->FindChild(psvs_text_impose_cpu_value);
-		this->gpu = (ui::Text *)this->root->FindChild(psvs_text_impose_gpu_value);
+		g_corePlugin->TemplateOpen(m_root, psvs_template_impose_2, tmpParam);
+		m_cpu = (ui::Text *)m_root->FindChild(psvs_text_impose_cpu_value);
+		m_gpu = (ui::Text *)m_root->FindChild(psvs_text_impose_gpu_value);
 		/*
-		this->bus = (ui::Text *)this->root->FindChild(psvs_text_impose_bus_value);
+		bus = (ui::Text *)m_root->FindChild(psvs_text_impose_bus_value);
 		*/
-		this->xbar = (ui::Text *)this->root->FindChild(psvs_text_impose_xbar_value);
-		this->hud = (ui::Text *)this->root->FindChild(psvs_text_impose_hud_value);
+		m_xbar = (ui::Text *)m_root->FindChild(psvs_text_impose_xbar_value);
+		m_hud = (ui::Text *)m_root->FindChild(psvs_text_impose_hud_value);
 
 		switch (s_hudMode) {
 		case HudMode_Off:
@@ -447,9 +446,9 @@ namespace psvs
 			wstr = g_corePlugin->GetString("psvs_msg_hud_dev");
 			break;
 		}
-		this->hud->SetString(wstr);
+		m_hud->SetString(wstr);
 
-		this->hudpos = (ui::Text *)this->root->FindChild(psvs_text_impose_hud_pos_value);
+		m_hudpos = (ui::Text *)m_root->FindChild(psvs_text_impose_hud_pos_value);
 
 		switch (s_hudPos) {
 		case Hud::Position_UpLeft:
@@ -465,9 +464,9 @@ namespace psvs
 			wstr = g_corePlugin->GetString("psvs_msg_hud_pos_dr");
 			break;
 		}
-		this->hudpos->SetString(wstr);
+		m_hudpos->SetString(wstr);
 
-		this->cas = (ui::Text *)this->root->FindChild(psvs_text_impose_cas_value);
+		m_cas = (ui::Text *)m_root->FindChild(psvs_text_impose_cas_value);
 
 		if (s_cas < 0) {
 			wstr = g_corePlugin->GetString("psvs_msg_auto");
@@ -476,71 +475,71 @@ namespace psvs
 			sce_paf_swprintf(casVal, 2, L"%d", s_cas / 0x1000);
 			wstr = casVal;
 		}
-		this->cas->SetString(wstr);
+		m_cas->SetString(wstr);
 
 		ui::Widget *widget = NULL;
 		ui::Button *bt = NULL;
 		ui::CheckBox *box = NULL;
 
-		widget = this->root->FindChild(psvs_button_impose_cpu_down);
+		widget = m_root->FindChild(psvs_button_impose_cpu_down);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_cpu_up);
+		widget = m_root->FindChild(psvs_button_impose_cpu_up);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_gpu_down);
+		widget = m_root->FindChild(psvs_button_impose_gpu_down);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_gpu_up);
+		widget = m_root->FindChild(psvs_button_impose_gpu_up);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
 		/*
-		widget = this->root->FindChild(psvs_button_impose_bus_down);
+		widget = m_root->FindChild(psvs_button_impose_bus_down);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_bus_up);
+		widget = m_root->FindChild(psvs_button_impose_bus_up);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
 		*/
-		widget = this->root->FindChild(psvs_button_impose_xbar_down);
+		widget = m_root->FindChild(psvs_button_impose_xbar_down);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_xbar_up);
+		widget = m_root->FindChild(psvs_button_impose_xbar_up);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_hud_up);
+		widget = m_root->FindChild(psvs_button_impose_hud_up);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_hud_down);
+		widget = m_root->FindChild(psvs_button_impose_hud_down);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_hud_pos_up);
+		widget = m_root->FindChild(psvs_button_impose_hud_pos_up);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_hud_pos_down);
+		widget = m_root->FindChild(psvs_button_impose_hud_pos_down);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_cas_up);
+		widget = m_root->FindChild(psvs_button_impose_cas_up);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_cas_down);
+		widget = m_root->FindChild(psvs_button_impose_cas_down);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ControlButtonCBFun, this);
-		widget = this->root->FindChild(psvs_button_impose_delete);
+		widget = m_root->FindChild(psvs_button_impose_delete);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ProfileButtonCBFun, this);
 		if (psvs::tracker::GetCurrentProfile()) {
 			bt = (ui::Button *)widget;
 			bt->Enable(true);
 		}
-		widget = this->root->FindChild(psvs_button_impose_save);
+		widget = m_root->FindChild(psvs_button_impose_save);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, ProfileButtonCBFun, this);
-		widget = this->root->FindChild(psvs_check_box_impose_cpu_lock);
+		widget = m_root->FindChild(psvs_check_box_impose_cpu_lock);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, LockCBFun, this);
 		if (psvsClockFrequencyIsLockedProc(pid, PSVS_LOCK_DEVICE_CPU)) {
 			box = (ui::CheckBox *)widget;
 			box->SetCheck(true);
 		}
-		widget = this->root->FindChild(psvs_check_box_impose_gpu_lock);
+		widget = m_root->FindChild(psvs_check_box_impose_gpu_lock);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, LockCBFun, this);
 		if (psvsClockFrequencyIsLockedProc(pid, PSVS_LOCK_DEVICE_GPU_ES4)) {
 			box = (ui::CheckBox *)widget;
 			box->SetCheck(true);
 		}
 		/*
-		widget = this->root->FindChild(psvs_check_box_impose_bus_lock);
+		widget = m_root->FindChild(psvs_check_box_impose_bus_lock);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, LockCBFun, this);
 		if (psvsClockFrequencyIsLockedProc(pid, PSVS_LOCK_DEVICE_BUS)) {
 			box = (ui::CheckBox *)widget;
 			box->SetCheck(true);
 		}
 		*/
-		widget = this->root->FindChild(psvs_check_box_impose_xbar_lock);
+		widget = m_root->FindChild(psvs_check_box_impose_xbar_lock);
 		widget->AddEventCallback(ui::Button::CB_BTN_DECIDE, LockCBFun, this);
 		if (psvsClockFrequencyIsLockedProc(pid, PSVS_LOCK_DEVICE_GPU_XBAR)) {
 			box = (ui::CheckBox *)widget;

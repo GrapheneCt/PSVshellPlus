@@ -9,4 +9,6 @@ int(*sceKernelGetPhyMemPartInfoCore)(SceKernelPhyMemPart *pPhyMemPart, ScePhyMem
 
 int(*sceSysconGetBatteryCurrent)(SceInt32 *res);
 
+int(*sceClockgenSetSpectrumSpreading)(SceInt32 ss);
+
 SceVoid psvsCalcFps();

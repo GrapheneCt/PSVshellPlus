@@ -70,19 +70,18 @@ namespace psvs
 
 	protected:
 
-		paf::Plugin *plugin;
-		paf::Plugin *imposePlugin;
-		paf::ui::Box *root;
+		paf::Plugin *m_imposePlugin;
+		paf::ui::Box *m_root;
 
-		paf::ui::Text *cpu;
-		paf::ui::Text *gpu;
-		paf::ui::Text *bus;
-		paf::ui::Text *xbar;
-		paf::ui::Text *hud;
-		paf::ui::Text *hudpos;
-		paf::ui::Text *cas;
+		paf::ui::Text *m_cpu;
+		paf::ui::Text *m_gpu;
+		paf::ui::Text *m_bus;
+		paf::ui::Text *m_xbar;
+		paf::ui::Text *m_hud;
+		paf::ui::Text *m_hudpos;
+		paf::ui::Text *m_cas;
 
-		PSVSClockFrequency oldClock;
-		uint32_t oldTick;
+		PSVSClockFrequency m_oldClock;
+		uint32_t m_oldTick;
 	};
 }

@@ -28,9 +28,9 @@ namespace psvs
 
 		void Save();
 
-		char ver[8];
-		uint32_t lock;
-		int32_t clock[PSVS_OC_DEVICE_MAX];
+		char m_ver[8];
+		uint32_t m_lock;
+		int32_t m_clock[PSVS_OC_DEVICE_MAX];
 
 	private:
 	};

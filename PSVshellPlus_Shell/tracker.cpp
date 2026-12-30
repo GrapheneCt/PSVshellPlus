@@ -68,11 +68,11 @@ namespace tracker
 					delete s_currProfile;
 				s_currProfile = psvs::Profile::Load();
 				if (s_currProfile) {
-					psvsSetArmClockFrequency(s_currProfile->clock[PSVS_OC_DEVICE_CPU]);
-					psvsSetGpuClockFrequency(s_currProfile->clock[PSVS_OC_DEVICE_GPU_ES4]);
+					psvsSetArmClockFrequency(s_currProfile->m_clock[PSVS_OC_DEVICE_CPU]);
+					psvsSetGpuClockFrequency(s_currProfile->m_clock[PSVS_OC_DEVICE_GPU_ES4]);
 					//psvsSetBusClockFrequency(s_currProfile->clock[PSVS_OC_DEVICE_BUS]);
-					psvsSetGpuXbarClockFrequency(s_currProfile->clock[PSVS_OC_DEVICE_GPU_XBAR]);
-					psvsClockFrequencyLockProc(s_currPid, (PsvsLockDevice)s_currProfile->lock);
+					psvsSetGpuXbarClockFrequency(s_currProfile->m_clock[PSVS_OC_DEVICE_GPU_XBAR]);
+					psvsClockFrequencyLockProc(s_currPid, (PsvsLockDevice)s_currProfile->m_lock);
 				}
 				else {
 					psvsClockFrequencyUnlockProc(s_currPid, PSVS_LOCK_DEVICE_ALL);
@@ -135,11 +135,11 @@ namespace tracker
 		psvsSetClockingPid(s_currPid);
 		s_currProfile = psvs::Profile::Load();
 		if (s_currProfile) {
-			psvsSetArmClockFrequency(s_currProfile->clock[PSVS_OC_DEVICE_CPU]);
-			psvsSetGpuClockFrequency(s_currProfile->clock[PSVS_OC_DEVICE_GPU_ES4]);
+			psvsSetArmClockFrequency(s_currProfile->m_clock[PSVS_OC_DEVICE_CPU]);
+			psvsSetGpuClockFrequency(s_currProfile->m_clock[PSVS_OC_DEVICE_GPU_ES4]);
 			//psvsSetBusClockFrequency(s_currProfile->clock[PSVS_OC_DEVICE_BUS]);
-			psvsSetGpuXbarClockFrequency(s_currProfile->clock[PSVS_OC_DEVICE_GPU_XBAR]);
-			psvsClockFrequencyLockProc(s_currPid, (PsvsLockDevice)s_currProfile->lock);
+			psvsSetGpuXbarClockFrequency(s_currProfile->m_clock[PSVS_OC_DEVICE_GPU_XBAR]);
+			psvsClockFrequencyLockProc(s_currPid, (PsvsLockDevice)s_currProfile->m_lock);
 		}
 		else {
 			psvsClockFrequencyUnlockProc(s_currPid, PSVS_LOCK_DEVICE_ALL);

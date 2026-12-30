@@ -44,8 +44,8 @@ namespace psvs
 
 	protected:
 
-		paf::ui::Widget *root;
-		paf::ui::Scene *coreRoot;
+		paf::ui::Widget *m_root;
+		paf::ui::Scene *m_coreRoot;
 
 	};
 
@@ -68,9 +68,9 @@ namespace psvs
 
 	protected:
 
-		paf::ui::Text *fps;
+		paf::ui::Text *m_fps;
 
-		int32_t oldFps;
+		int32_t m_oldFps;
 	};
 
 	class HudMini : public Hud
@@ -97,11 +97,11 @@ namespace psvs
 
 	protected:
 
-		paf::ui::Text *cpuAvg[SCE_KERNEL_MAX_CPU];
-		paf::ui::Text *cpuPeak;
-		paf::ui::Text *fps;
+		paf::ui::Text *m_cpuAvg[SCE_KERNEL_MAX_CPU];
+		paf::ui::Text *m_cpuPeak;
+		paf::ui::Text *m_fps;
 
-		int32_t oldFps;
+		int32_t m_oldFps;
 	};
 
 	class HudFull : public HudMini
@@ -135,18 +135,18 @@ namespace psvs
 
 	protected:
 
-		paf::ui::Text *ramUsed;
-		paf::ui::Text *cdramUsed;
-		paf::ui::Text *phyUsed;
-		paf::ui::Text *cdlgUsed;
-		paf::ui::Text *ramTotal;
-		paf::ui::Text *cdramTotal;
-		paf::ui::Text *phyTotal;
-		paf::ui::Text *cdlgTotal;
-		paf::ui::Text *app;
+		paf::ui::Text *m_ramUsed;
+		paf::ui::Text *m_cdramUsed;
+		paf::ui::Text *m_phyUsed;
+		paf::ui::Text *m_cdlgUsed;
+		paf::ui::Text *m_ramTotal;
+		paf::ui::Text *m_cdramTotal;
+		paf::ui::Text *m_phyTotal;
+		paf::ui::Text *m_cdlgTotal;
+		paf::ui::Text *m_app;
 
-		uint32_t memTick;
-		PSVSMem oldMem;
+		uint32_t m_memTick;
+		PSVSMem m_oldMem;
 	};
 
 	class HudDev : public HudMini
@@ -182,26 +182,26 @@ namespace psvs
 
 	protected:
 
-		paf::ui::Text *vnz[8];
-		paf::ui::Text *vnzPeak;
-		paf::ui::Text *batCur;
-		paf::ui::Text *ramUsed;
-		paf::ui::Text *cdramUsed;
-		paf::ui::Text *phyUsed;
-		paf::ui::Text *cdlgUsed;
-		paf::ui::Text *ramTotal;
-		paf::ui::Text *cdramTotal;
-		paf::ui::Text *phyTotal;
-		paf::ui::Text *cdlgTotal;
-		paf::ui::Text *app;
+		paf::ui::Text *m_vnz[8];
+		paf::ui::Text *m_vnzPeak;
+		paf::ui::Text *m_batCur;
+		paf::ui::Text *m_ramUsed;
+		paf::ui::Text *m_cdramUsed;
+		paf::ui::Text *m_phyUsed;
+		paf::ui::Text *m_cdlgUsed;
+		paf::ui::Text *m_ramTotal;
+		paf::ui::Text *m_cdramTotal;
+		paf::ui::Text *m_phyTotal;
+		paf::ui::Text *m_cdlgTotal;
+		paf::ui::Text *m_app;
 
-		uint32_t memTickCommon;
-		uint32_t memTickVnzUpd;
-		uint32_t memTickBat;
-		bool vnzNeedUpdate;
-		PSVSMem oldMem;
-		PSVSVenezia oldVnz;
-		PSVSBattery oldBat;
+		uint32_t m_memTickCommon;
+		uint32_t m_memTickVnzUpd;
+		uint32_t m_memTickBat;
+		bool m_vnzNeedUpdate;
+		PSVSMem m_oldMem;
+		PSVSVenezia m_oldVnz;
+		PSVSBattery m_oldBat;
 	};
 
 }

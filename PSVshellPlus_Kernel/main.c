@@ -77,9 +77,8 @@ int scePowerSetArmClockFrequency_patched(int clock)
 		else {
 			//Write clock to KPLS
 			psvsClockFrequencyUnlockProc(pid, PSVS_500_MHZ_KEY);
+			return TAI_NEXT(scePowerSetArmClockFrequency_patched, s_hookRef[5], clock);
 		}
-
-		ret = TAI_NEXT(scePowerSetArmClockFrequency_patched, s_hookRef[5], clock);
 	}
 		
 	return ret;
@@ -176,6 +175,10 @@ int __module_start(SceSize args, const void * argp)
 	module_get_export_func(KERNEL_PID,
 		"SceSyscon", 0x60A35F64, 0x0826BA07, (uintptr_t *)&sceSysconGetBatteryCurrent);
 
+	// Spread spectrum
+	module_get_export_func(KERNEL_PID,
+		"SceClockgen", 0xFF160234, 0xA2CA8B65, (uintptr_t *)&sceClockgenSetSpectrumSpreading);
+
 	/*
 	ret = module_get_export_func(KERNEL_PID,
 		"SceSysmem", 0x63A519E5, 0x2F6F9C2C, (uintptr_t *)&sceKernelGetPhyMemPartAll); // 3.60
@@ -238,6 +241,9 @@ int __module_start(SceSize args, const void * argp)
 	const SceUInt8 nop[] = { 0x00, 0xBF };
 	s_injectId[0] = taiInjectAbsForKernel(KERNEL_PID,
 		(void *)((uintptr_t)scePervasiveArmClockSelect + 0x1D), &nop, 2);
+
+	// Turn off spread spectrum - wins us about +0.25% of clocks on all devices 
+	sceClockgenSetSpectrumSpreading(0);
 
 	return SCE_KERNEL_START_SUCCESS;
 }
